@@ -25,9 +25,9 @@ end
 class Sniptoolsmac < Formula
   desc "Snipping tool for the Mac, inspired by the one on Windows"
   homepage "https://github.com/novalb12/SnipToolsMac"
-  url "https://github.com/novalb12/SnipToolsMac/archive/refs/tags/v1.0.0.tar.gz"
+  url "https://github.com/novalb12/SnipToolsMac/archive/refs/tags/v1.0.1.tar.gz"
   # The Release workflow in novalb12/SnipToolsMac sets url and sha256 for each release.
-  sha256 "accd9784e586adaa8c11f100a4b7917984c346b0065575030fda8978fe32745f"
+  sha256 "92a13f43051a59ae0cd32f0037b3b3aed1ef1b39df9e8141753cf58555de8d0c"
   license "MIT"
   head "https://github.com/novalb12/SnipToolsMac.git", branch: "main"
 

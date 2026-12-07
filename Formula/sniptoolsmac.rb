@@ -40,17 +40,23 @@ class Sniptoolsmac < Formula
     # SwiftPM's own sandbox can't run inside Homebrew's.
     system "./build.sh", "--disable-sandbox", prefix
     bin.install "uninstall.sh" => "sniptoolsmac-uninstall"
+    # Opens the app the way Finder does, so macOS asks SnipToolsMac itself (not Terminal) to record the screen.
+    (bin/"sniptoolsmac").write <<~SH
+      #!/bin/sh
+      exec open "#{opt_prefix}/SnipToolsMac.app"
+    SH
+    chmod 0755, bin/"sniptoolsmac"
   end
 
   def caveats
     <<~EOS
-      Put SnipToolsMac in Applications and open it. After that it opens at login by itself:
-        ln -sfn #{opt_prefix}/SnipToolsMac.app /Applications/SnipToolsMac.app
-        open /Applications/SnipToolsMac.app
+      Open SnipToolsMac with:
+        sniptoolsmac
+      The first time, it adds itself to Applications. After that it opens at login by itself.
 
       macOS then asks to let it record the screen. If SnipToolsMac isn't in the list in System
       Settings, click + and choose it from Applications. macOS asks again after every upgrade.
-      After `brew upgrade`, quit SnipToolsMac from its menu bar icon and open it again.
+      After `brew upgrade`, quit SnipToolsMac from its menu bar icon and run sniptoolsmac again.
 
       To remove it with its login item, permissions and settings, run:
         sniptoolsmac-uninstall
@@ -60,6 +66,7 @@ class Sniptoolsmac < Formula
   test do
     app = prefix/"SnipToolsMac.app"
     assert_path_exists app/"Contents/MacOS/SnipToolsMac"
+    assert_predicate bin/"sniptoolsmac", :executable?
     system "codesign", "--verify", "--strict", app
   end
 end

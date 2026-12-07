@@ -27,7 +27,7 @@ class Sniptoolsmac < Formula
   homepage "https://github.com/novalb12/SnipToolsMac"
   url "https://github.com/novalb12/SnipToolsMac/archive/refs/tags/v1.0.0.tar.gz"
   # The Release workflow in novalb12/SnipToolsMac sets url and sha256 for each release.
-  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+  sha256 "accd9784e586adaa8c11f100a4b7917984c346b0065575030fda8978fe32745f"
   license "MIT"
   head "https://github.com/novalb12/SnipToolsMac.git", branch: "main"
 
